@@ -1,37 +1,34 @@
 # GadoProtect - Monitoramento Inteligente de Pastagem
 
-**Projeto de Inteligência Artificial | IFSULDEMINAS - Campus Machado** **Curso:** Bacharelado em Sistemas de Informação - 7º Período  
-**Disciplina:** Inteligência Artificial 2  
-**Data:** 30 de Março de 2026  
+**Projeto de Inteligência Artificial | IFSULDEMINAS - Campus Machado** **Link da Aplicação:** [https://gado-protect.vercel.app/](https://gado-protect.vercel.app/)
 
 ---
 
 ## 📝 Sobre o Projeto
-O **GadoProtect** é um sistema de visão computacional desenvolvido para auxiliar no monitoramento automatizado de bovinos em pastagens. Utilizando técnicas de Deep Learning, o software é capaz de analisar mídias (fotos e vídeos) para identificar a presença de gado ou sinalizar quando o pasto está vazio, otimizando o manejo rural.
+O **GadoProtect** é um sistema de visão computacional desenvolvido para o monitoramento automatizado de bovinos. Utilizando **Deep Learning** e a arquitetura **MobileNet**, o software analisa imagens e vídeos em tempo real para identificar a presença de gado ou sinalizar o estado de "Pasto Vazio".
 
-O projeto foi treinado utilizando a arquitetura **MobileNet**, uma rede neural profunda otimizada para dispositivos móveis e navegadores, garantindo alta performance com baixo consumo de recursos.
+## Tecnologias e Deploy
+* **IA:** TensorFlow.js + Teachable Machine.
+* **Frontend:** HTML5, CSS3 e JavaScript (ES6+).
+* **Cloud & Deploy:** **Vercel** (Integração Contínua via GitHub).
+* **Ambiente:** VSCode com Live Server para testes locais.
 
-## 🚀 Tecnologias Utilizadas
-* **HTML5 & CSS3:** Interface responsiva e moderna.
-* **JavaScript (ES6+):** Lógica de aplicação e manipulação de arquivos.
-* **TensorFlow.js:** Motor de execução da IA no navegador.
-* **Teachable Machine:** Plataforma de treinamento do modelo.
-* **VSCode:** Ambiente de desenvolvimento.
+## Diferenciais Técnicos
+- [x] **Threshold de Confiança:** Implementação de um filtro de 92% para evitar "vício" de rede e falsos positivos.
+- [x] **Processamento em Tempo Real:** Loop de predição otimizado para frames de vídeo.
+- [x] **Serverless Deployment:** Aplicação 100% estática rodando na borda (Edge) via Vercel.
 
-## ⚙️ Funcionalidades
-- [x] **Upload de Imagens:** Analisa fotos instantaneamente.
-- [x] **Processamento de Vídeo:** Realiza predições em tempo real frame a frame.
-- [x] **Filtro de Confiança:** Implementação de um *threshold* de 92% para redução de falsos positivos e "vício" de rede.
-- [x] **Interface Intuitiva:** Feedback visual imediato com cores indicativas (Verde para sucesso, Laranja para atenção).
+## Estrutura do Repositório
+* `/assets`: Mídias de teste (Gado e Pasto).
+* `index.html`: Core da aplicação e motor da IA.
+* `style.css`: Estilização e UI/UX.
+  
+## Time de Desenvolvimento
 
-## 📂 Estrutura de Arquivos
-```text
-GadoProtect/
-├── assets/             # Fotos e vídeos para teste
-├── index.html          # Estrutura e lógica do sistema
-├── style.css           # Estilização visual
-└── README.md           # Documentação do projeto
-```
-## 👨‍💻 Desenvolvedores
-* [@EnrLobo](https://github.com/EnrLobo)
-* [@kkjaokk](https://github.com/kkjaokk)
+| [<img src="https://github.com/EnrLobo.png" width=115><br><sub>Enrique</sub>](https://github.com/EnrLobo) | [<img src="https://github.com/kkjaokk.png" width=115><br><sub>João Henrique</sub>](https://github.com/kkjaokk) |
+| :---: | :---: |
+| [@EnrLobo](https://github.com/EnrLobo) | [@kkjaokk](https://github.com/kkjaokk) |
+
+---
+---
+*Projeto acadêmico - Bacharelado em Sistemas de Informação - 7º Período (2026).*
