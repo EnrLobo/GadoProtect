@@ -32,4 +32,6 @@ GadoProtect/
 ├── style.css           # Estilização visual
 └── README.md           # Documentação do projeto
 ```
-## Desenvolvido por Enrique Rocha Lobo da Silva e João Henrique Souza Almeida
+## 👨‍💻 Desenvolvedores
+* [@EnrLobo](https://github.com/EnrLobo)
+* [@kkjaokk](https://github.com/kkjaokk)
