@@ -1,0 +1,155 @@
+/* GadoProtect - Estilo Profissional SI Machado */
+
+:root {
+    --primary: #2c3e50;    /* Azul escuro corporativo */
+    --secondary: #27ae60;  /* Verde (Gado detectado) */
+    --warning: #e67e22;    /* Laranja (Pasto Vazio/Alerta) */
+    --bg-color: #f0f2f5;
+    --card-bg: #ffffff;
+    --text-main: #333;
+    --text-muted: #7f8c8d;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--text-main);
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    text-align: center;
+    width: 90%;
+    max-width: 550px;
+    transition: transform 0.3s ease;
+}
+
+h1 {
+    color: var(--primary);
+    margin: 0 0 10px 0;
+    font-size: 2.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+p {
+    color: var(--text-muted);
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+}
+
+.controles {
+    margin-bottom: 25px;
+}
+
+/* Botão Estilizado */
+.btn-ia {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    display: inline-block;
+}
+
+.btn-ia:hover {
+    background: #34495e;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.btn-ia:active {
+    transform: translateY(0);
+}
+
+#status {
+    margin: 15px 0;
+    font-weight: 500;
+    color: var(--secondary);
+    font-size: 0.9rem;
+    padding: 8px;
+    background: #e8f5e9;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+/* Container da Mídia (Imagens e Vídeos) */
+.view-container {
+    margin-top: 20px;
+    background: #fafafa;
+    border: 2px dashed #ddd;
+    border-radius: 15px;
+    padding: 15px;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#media-display {
+    width: 100%;
+    max-height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+img, video {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: opacity 0.5s ease;
+}
+
+/* Container de Resultados da IA */
+#label-container {
+    margin-top: 25px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border-left: 5px solid var(--primary);
+}
+
+.result-class {
+    font-size: 2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.result-prob {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+footer {
+    margin-top: 35px;
+    font-size: 0.85rem;
+    color: #bdc3c7;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+/* Responsividade Básica */
+@media (max-width: 480px) {
+    .card { padding: 20px; }
+    h1 { font-size: 1.8rem; }
+    .result-class { font-size: 1.5rem; }
+}

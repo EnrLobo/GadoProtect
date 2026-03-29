@@ -1,0 +1,2 @@
+0 Gado no pasto
+1 Não há gado no pasto

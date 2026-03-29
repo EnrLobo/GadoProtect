@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>GadoProtect - Analisador de Mídia</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+</head>
+<body>
+    <div class="card">
+        <h1>🐄 GadoProtect</h1>
+        <p>Análise de Imagens e Vídeos de Pastagem</p>
+        
+        <div class="controles">
+            <button class="btn-ia" onclick="document.getElementById('fileInput').click()">Selecionar Arquivo (Foto/Vídeo)</button>
+            <input type="file" id="fileInput" accept="image/*,video/*" style="display: none;">
+        </div>
+
+        <div id="status">Carregando IA...</div>
+
+        <div class="view-container">
+            <div id="media-display">
+                <img id="img-preview" style="display:none; width:100%; border-radius:10px;">
+                <video id="video-preview" style="display:none; width:100%; border-radius:10px;" controls muted></video>
+            </div>
+            
+            <div id="label-container">
+                <div id="res-class" class="result-class">---</div>
+                <div id="res-prob" class="result-prob">Confiança: 0%</div>
+            </div>
+        </div>
+        
+        <footer>IFSULDEMINAS - SI 7º Período</footer>
+    </div>
+
+    <script>
+        const URL = "https://teachablemachine.withgoogle.com/models/hETHj_qv0/";
+        let model, maxPredictions;
+
+        // 1. Carrega o modelo
+        async function loadModel() {
+            const modelURL = URL + "model.json";
+            const metadataURL = URL + "metadata.json";
+            model = await tmImage.load(modelURL, metadataURL);
+            maxPredictions = model.getTotalClasses();
+            document.getElementById('status').innerHTML = "✅ IA Pronta!";
+        }
+        loadModel();
+
+        // 2. Escuta a seleção de arquivo
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const url = window.URL.createObjectURL(file);
+            const imgTag = document.getElementById('img-preview');
+            const videoTag = document.getElementById('video-preview');
+            
+            imgTag.style.display = "none";
+            videoTag.style.display = "none";
+
+            if (file.type.includes('video')) {
+                videoTag.src = url;
+                videoTag.style.display = "block";
+                videoTag.onloadeddata = () => {
+                    videoTag.play();
+                    processVideo();
+                };
+            } else {
+                imgTag.src = url;
+                imgTag.style.display = "block";
+                imgTag.onload = () => predict(imgTag);
+            }
+        });
+
+        // 3. Loop para vídeos
+        async function processVideo() {
+            const video = document.getElementById('video-preview');
+            if (!video.paused && !video.ended) {
+                await predict(video);
+                requestAnimationFrame(processVideo);
+            }
+        }
+
+        // 4. Função Única de Predição (Com o filtro de 92%)
+        async function predict(element) {
+            const prediction = await model.predict(element);
+            
+            // Supondo: Index 0 = Gado, Index 1 = Pasto Vazio (ou conforme seu TM)
+            const probGado = prediction[0].probability;
+            const probPasto = prediction[1].probability;
+
+            let topClass = "";
+            let topProb = 0;
+
+            // Lógica de "Desviciamento": 
+            // Só muda para Gado se a confiança for muito alta.
+            if (probGado > 0.92) {
+                topClass = "Gado Detectado";
+                topProb = probGado;
+            } else {
+                topClass = "Pasto Vazio";
+                topProb = probPasto;
+            }
+
+            // Atualiza a tela
+            const cor = (topClass === "Gado Detectado") ? "#27ae60" : "#e67e22";
+            document.getElementById('res-class').innerHTML = topClass;
+            document.getElementById('res-class').style.color = cor;
+            document.getElementById('res-prob').innerHTML = `Confiança: ${(topProb * 100).toFixed(2)}%`;
+        }
+    </script>
+</body>
+</html>
