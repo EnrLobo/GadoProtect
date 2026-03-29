@@ -31,6 +31,7 @@ O treinamento foi realizado utilizando 80 épocas com um Batch size de 16 e um L
 * `style.css`: Estilização e UI/UX.
 
 ## Imagem do sistema
+<img width="763" height="908" alt="{55A2B0CD-6AF3-4893-88FE-DF270FFF7F28}" src="https://github.com/user-attachments/assets/eda760cc-cda5-4766-b7b1-284bad8b54e4" />
 
   
 ## Time de Desenvolvimento
