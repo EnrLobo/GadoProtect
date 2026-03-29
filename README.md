@@ -31,3 +31,5 @@ GadoProtect/
 ├── index.html          # Estrutura e lógica do sistema
 ├── style.css           # Estilização visual
 └── README.md           # Documentação do projeto
+```
+## Desenvolvido por Enrique Rocha Lobo da Silva e João Henrique Souza Almeida
