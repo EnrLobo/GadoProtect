@@ -11,6 +11,8 @@ O **GadoProtect** é um sistema de visão computacional desenvolvido para o moni
 O sistema foi treinado a partir do uso da ferramente Teachable Machine (https://teachablemachine.withgoogle.com). Foram utilizadas duas classes, uma chama "Gado no Pasto" e outra "Não há gado no pasto" utilizando datasets próprios de imagens para o treinamento. 
 ### Detalhes de treinamento
 O treinamento foi realizado utilizando 80 épocas com um Batch size de 16 e um Learning Rate de 0,001.
+### Teachable Machine usado
+<img width="1918" height="912" alt="{75F9DC16-3A4D-40EB-BB51-F7C8B438AB14}" src="https://github.com/user-attachments/assets/9c0f1bca-ef7b-4008-a6df-fdee43964e1a" />
 
 ## Tecnologias e Deploy
 * **IA:** TensorFlow.js + Teachable Machine.
@@ -27,6 +29,9 @@ O treinamento foi realizado utilizando 80 épocas com um Batch size de 16 e um L
 * `/assets`: Mídias de teste (Gado e Pasto).
 * `index.html`: Core da aplicação e motor da IA.
 * `style.css`: Estilização e UI/UX.
+
+## Imagem do sistema
+
   
 ## Time de Desenvolvimento
 
