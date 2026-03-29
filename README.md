@@ -4,8 +4,13 @@
 
 ---
 
-## 📝 Sobre o Projeto
+## Sobre o Projeto
 O **GadoProtect** é um sistema de visão computacional desenvolvido para o monitoramento automatizado de bovinos. Utilizando **Deep Learning** e a arquitetura **MobileNet**, o software analisa imagens e vídeos em tempo real para identificar a presença de gado ou sinalizar o estado de "Pasto Vazio".
+
+## Sobre o teino do modelo
+O sistema foi treinado a partir do uso da ferramente Teachable Machine (https://teachablemachine.withgoogle.com). Foram utilizadas duas classes, uma chama "Gado no Pasto" e outra "Não há gado no pasto" utilizando datasets próprios de imagens para o treinamento. 
+### Detalhes de treinamento
+O treinamento foi realizado utilizando 80 épocas com um Batch size de 16 e um Learning Rate de 0,001.
 
 ## Tecnologias e Deploy
 * **IA:** TensorFlow.js + Teachable Machine.
